@@ -4,13 +4,14 @@ import { PiArrowUpRightBold } from "react-icons/pi";
 
 type CardProps = {
   imageUrl?: string;
+  imageAlt?: string;
   videoUrl?: string;
   title: string;
   content: string;
   link: string;
 };
 
-const Card = ({ imageUrl, videoUrl, title, content, link }: CardProps) => {
+const Card = ({ imageUrl, imageAlt, videoUrl, title, content, link }: CardProps) => {
   return (
     <article className="relative border border-white/80 bg-white/65 backdrop-blur-xl rounded-2xl flex flex-col overflow-hidden shadow-[0_12px_40px_rgba(0,13,20,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-primary-blue/45 hover:bg-white/80 hover:shadow-[0_22px_55px_rgba(55,159,218,0.16)] group">
       <div className="aspect-[16/9] bg-white/50 overflow-hidden relative border-b border-white/80">
@@ -19,7 +20,7 @@ const Card = ({ imageUrl, videoUrl, title, content, link }: CardProps) => {
             <img
               className="object-cover object-top h-full w-full transition-transform duration-500 group-hover:scale-[1.02]"
               src={imageUrl}
-              alt={`${title} landing page`}
+              alt={imageAlt ?? `${title} landing page`}
               loading="lazy"
             />
           </a>
@@ -68,7 +69,8 @@ const C_APPS_LIST = [
     link: "https://pro.stabletrust.io/",
   },
   {
-    imageUrl: "/c-apps/demos/cusd.png",
+    imageUrl: "/c-apps/demos/cusd.svg",
+    imageAlt: "CUSD token with the Fairblock sparkle",
     title: "CUSD: Confidential, Compliant Digital Dollars",
     content:
       "Fairblock’s flagship confidential stablecoin, built with M0, Predicate, and Bridge for private, compliant payments.",
@@ -169,12 +171,12 @@ const Section2 = () => {
       <div className="relative grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 mx-auto max-w-7xl">
         <article className="col-span-full grid items-center overflow-hidden rounded-2xl border border-white/80 bg-white/80 shadow-[0_12px_40px_rgba(0,13,20,0.07)] lg:grid-cols-2">
           <div className="p-6 sm:p-9 xl:p-12">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-sky-800">Flagship application</p>
+            <p className="mb-3 text-sm font-medium tracking-[0.02em] text-sky-800">Flagship application</p>
             <h2 className="font-heading text-4xl sm:text-5xl">Nexus</h2>
             <p className="mt-4 text-lg font-medium">Your Confidential Home.</p>
             <p className="mt-2 max-w-xl text-pretty leading-relaxed text-neutral-600">
               Fairblock's Nexus brings the power of confidential finance and AI into a single,
-              seamless experience. Send, request, earn, swap, bridge, and soon, interact with AI.
+              seamless experience. Send, request, earn, swap, bridge, and chat with AI.
               All with confidentiality built in.
             </p>
             <a href={NEXUS_URL} target="_blank" rel="noopener noreferrer" className="btn-ink mt-6">
@@ -183,7 +185,7 @@ const Section2 = () => {
           </div>
           <a href={NEXUS_URL} target="_blank" rel="noopener noreferrer" aria-label="Open Nexus"
             className="group block self-stretch overflow-hidden bg-sky-100/60 px-5 pt-5 sm:px-8 sm:pt-8 lg:flex lg:items-center lg:pb-8">
-            <img src="/c-apps/demos/nexus.webp" width="1100" height="690" alt="Nexus home dashboard"
+            <img src="/c-apps/demos/nexus-home.webp" width="1740" height="1110" alt="Nexus home dashboard"
               className="w-full rounded-t-xl shadow-lg ring-1 ring-black/5 motion-safe:transition-transform motion-safe:group-hover:scale-[1.02] lg:rounded-xl" />
           </a>
         </article>
@@ -192,6 +194,7 @@ const Section2 = () => {
             <Card
               key={cApp.title}
               imageUrl={cApp.imageUrl}
+              imageAlt={cApp.imageAlt}
               videoUrl={cApp.videoUrl}
               title={cApp.title}
               content={cApp.content}
